@@ -269,7 +269,7 @@
 }
 
 .hero-overlay {
-  background: linear-gradient(to right, rgba(5, 8, 17, 0.94) 20%, rgba(5, 8, 17, 0.8) 60%, rgba(5, 8, 17, 0.55) 100%);
+  background: linear-gradient(to right, rgba(5, 8, 17, 0.75) 0%, rgba(5, 8, 17, 0.45) 55%, rgba(5, 8, 17, 0.15) 100%);
 }
 
 .outcome-panel {

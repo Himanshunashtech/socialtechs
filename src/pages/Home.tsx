@@ -508,67 +508,7 @@ export const Home = () => {
       </section>
 
       {/* Client Stories & Testimonials with Quotation marks */}
-      <section id="reviews" className="section-space bg-white">
-        <div className="site-shell">
-          <div className="text-center max-w-3xl mx-auto mb-16">
-            <p className="eyebrow text-blue-600 mb-3"><span className="eyebrow-line" />Our Client&apos;s Testimonials</p>
-            <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
-              Client Stories of Socialtechs
-            </h2>
-            <p className="mt-4 text-slate-600 text-base">
-              Dive into the success stories of Socialtechs&apos;s clients — where digital growth dreams become reality.
-            </p>
-          </div>
 
-          <div className="grid gap-8 md:grid-cols-2">
-            {reviews.map(({ name, role, text, website, websiteDisplay }) => (
-              <figure key={name} className="relative rounded-3xl p-8 sm:p-10 bg-slate-50 border border-slate-200/90 shadow-sm flex flex-col justify-between">
-                {/* Background quote mark watermark */}
-                <div className="absolute top-6 left-6 text-7xl font-serif text-blue-100 select-none pointer-events-none leading-none -z-0">
-                  &ldquo;
-                </div>
-
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between gap-4 mb-4">
-                    <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
-                      {Array.from({ length: 5 }).map((_, i) => (
-                        <Star key={i} className="size-4 fill-amber-500 text-amber-500" />
-                      ))}
-                    </div>
-                    <LineChart className="size-5 text-blue-500" />
-                  </div>
-
-                  <blockquote className="text-sm leading-relaxed text-slate-700 pt-2 italic">
-                    &ldquo;{text}&rdquo;
-                  </blockquote>
-                </div>
-
-                <figcaption className="relative z-10 mt-6 pt-4 border-t border-slate-200 flex flex-wrap items-center justify-between gap-3">
-                  <div>
-                    <strong className="block text-sm font-bold text-slate-900">{name}</strong>
-                    <span className="text-xs text-slate-500 font-medium">{role}</span>
-                  </div>
-                  <a
-                    href={website}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-bold text-blue-600 hover:text-blue-800 bg-blue-50 hover:bg-blue-100 px-3 py-1.5 rounded-lg border border-blue-200 transition-colors"
-                  >
-                    <span>{websiteDisplay}</span>
-                    <ExternalLink className="size-3" />
-                  </a>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-
-          <div className="mt-12 text-center">
-            <Link to="/reviews" className="button-primary">
-              Read All Verified Client Reviews <ArrowRight className="size-4" />
-            </Link>
-          </div>
-        </div>
-      </section>
 
       {/* Latest News & Articles Section */}
       <section className="section-space bg-slate-50 border-t border-slate-200">
