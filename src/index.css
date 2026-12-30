@@ -573,3 +573,19 @@
   opacity: 0;
   animation: heroFadeUp 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
+
+@keyframes fadu-marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.fadu-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: fadu-marquee 22s linear infinite;
+}
+.fadu-marquee:hover .fadu-marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .fadu-marquee-track { animation: none; }
+}
