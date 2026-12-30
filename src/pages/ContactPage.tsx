@@ -1,21 +1,83 @@
 import React, { useState } from 'react';
-import { Phone, Mail, MapPin, Send, CheckCircle2 } from 'lucide-react';
+import { Phone, Mail, MapPin, Send, CheckCircle2, Loader2, AlertCircle } from 'lucide-react';
 import { SEO } from '../components/SEO';
 
 export const ContactPage: React.FC = () => {
   const [submitted, setSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
     email: '',
     service: 'All-in-One Growth',
-    budget: 'Flexible / Let\'s Discuss',
-    message: ''
+    budget: "Flexible / Let's Discuss",
+    message: '',
+    website: '', // honeypot field for bots
   });
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setSubmitted(true);
+    setError(null);
+
+    const name = formData.name.trim();
+    const phone = formData.phone.trim();
+    const email = formData.email.trim();
+    const message = formData.message.trim();
+
+    if (name.length < 2 || !/^[\p{L}\s.'&-]+$/u.test(name)) {
+      setError('Please enter a valid full name (letters only, 2–80 characters).');
+      return;
+    }
+
+    const phoneDigits = phone.replace(/\D/g, '');
+    if (!/^[\d\s+\-()]+$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15) {
+      setError('Please enter a valid phone / WhatsApp number (7–15 digits).');
+      return;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    if (message.length > 1000) {
+      setError('Message must be 1000 characters or fewer.');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          ...formData,
+          name,
+          phone,
+          email,
+          message,
+        }),
+      });
+
+      const payload = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(payload.error || `Failed to send notification (${response.status})`);
+      }
+
+      setSubmitted(true);
+    } catch (err) {
+      setError(
+        err instanceof Error && err.message
+          ? err.message
+          : 'Could not send your inquiry right now. Please try again or call/WhatsApp us at +91 74284 60083.',
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -124,8 +186,9 @@ export const ContactPage: React.FC = () => {
                         phone: '',
                         email: '',
                         service: 'All-in-One Growth',
-                        budget: 'Flexible / Let\'s Discuss',
-                        message: ''
+                        budget: "Flexible / Let's Discuss",
+                        message: '',
+                        website: '',
                       });
                     }}
                     className="mt-6 px-8 py-3 rounded-full text-sm font-bold bg-blue-600 text-white hover:bg-blue-700 transition-colors cursor-pointer"
@@ -140,6 +203,20 @@ export const ContactPage: React.FC = () => {
                     <p className="text-sm text-slate-500">Fill out this quick form and we will prepare custom ideas for your business.</p>
                   </div>
 
+                  {/* Honeypot field to catch bots */}
+                  <div className="hidden" aria-hidden="true">
+                    <label htmlFor="website">Website</label>
+                    <input
+                      id="website"
+                      name="website"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={formData.website}
+                      onChange={(e) => setFormData({ ...formData, website: e.target.value })}
+                    />
+                  </div>
+
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label htmlFor="name" className="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
@@ -149,6 +226,8 @@ export const ContactPage: React.FC = () => {
                         id="name"
                         type="text"
                         required
+                        minLength={2}
+                        maxLength={80}
                         value={formData.name}
                         onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                         placeholder="e.g. Kunal Sharma"
@@ -164,6 +243,7 @@ export const ContactPage: React.FC = () => {
                         id="phone"
                         type="tel"
                         required
+                        maxLength={20}
                         value={formData.phone}
                         onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                         placeholder="+91 98765 43210"
@@ -180,6 +260,7 @@ export const ContactPage: React.FC = () => {
                       id="email"
                       type="email"
                       required
+                      maxLength={120}
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                       placeholder="business@example.com"
@@ -234,6 +315,7 @@ export const ContactPage: React.FC = () => {
                     <textarea
                       id="message"
                       rows={4}
+                      maxLength={1000}
                       value={formData.message}
                       onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                       placeholder="Tell us what your business does and what you'd like to achieve..."
@@ -241,12 +323,29 @@ export const ContactPage: React.FC = () => {
                     />
                   </div>
 
+                  {error && (
+                    <div className="flex items-start gap-2.5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+                      <AlertCircle className="size-4 shrink-0 mt-0.5" />
+                      <span>{error}</span>
+                    </div>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 text-white shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer"
+                    disabled={isSubmitting}
+                    className="w-full inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 text-white shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 hover:opacity-95 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Send Inquiry &amp; Request Proposal
-                    <Send className="size-4" />
+                    {isSubmitting ? (
+                      <>
+                        Sending Inquiry...
+                        <Loader2 className="size-4 animate-spin" />
+                      </>
+                    ) : (
+                      <>
+                        Send Inquiry &amp; Request Proposal
+                        <Send className="size-4" />
+                      </>
+                    )}
                   </button>
                 </form>
               )}

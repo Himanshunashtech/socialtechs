@@ -18,50 +18,19 @@ import {
   ShieldCheck,
   Headphones,
   Award,
-  ExternalLink,
 } from "lucide-react";
 import heroImage from "../assets/socialtechs-hero.webp";
 import seoExpertCustomImg from "../assets/seo-expert-custom.webp";
 import growthMarketerImg from "../assets/growth-marketer-3d.webp";
 import techDevImg from "../assets/tech-dev-3d.webp";
 import { servicesData } from "../data/servicesData";
+import { clientReviews } from "../data/reviewsData";
 
 const outcomes = [
   { icon: TrendingUp, value: "More", label: "Traffic" },
   { icon: BarChart3, value: "Better", label: "Visibility" },
   { icon: Target, value: "Qualified", label: "Leads" },
   { icon: CircleCheck, value: "Sustainable", label: "Growth" },
-];
-
-const reviews = [
-  {
-    name: "Himanshu & IndiHunt Team",
-    role: "IndiHunt",
-    website: "https://indihunt.in",
-    websiteDisplay: "indihunt.in",
-    text: "Socialtechs played a pivotal role in building and scaling IndiHunt (indihunt.in). From architecting a super-fast, responsive web platform to handling technical SEO and keyword strategy, Kunal and his team executed everything with precision. Our organic impressions and active user retention grew exponentially within months.",
-  },
-  {
-    name: "Radhika",
-    role: "Radhika Boutique",
-    website: "https://radhikaboutique.in",
-    websiteDisplay: "radhikaboutique.in",
-    text: "Running an ethnic fashion brand requires both stunning visuals and an effortless checkout experience. Socialtechs designed our entire e-commerce store at radhikaboutique.in and set up targeted Instagram ads and WhatsApp direct-order integrations. Our customer inquiries and repeat orders quadrupled!",
-  },
-  {
-    name: "Sonu",
-    role: "Units Converter",
-    website: "https://unitsconverter.in",
-    websiteDisplay: "unitsconverter.in",
-    text: "For a utility tool platform like unitsconverter.in, raw speed, instant responsiveness, and zero layout shift are critical for Google rankings and user retention. Socialtechs optimized our front-end architecture, refined our UI/UX, and implemented a technical SEO roadmap that significantly increased our daily queries.",
-  },
-  {
-    name: "Himanshu",
-    role: "Caloi",
-    website: "https://caloi.in",
-    websiteDisplay: "caloi.in",
-    text: "Socialtechs delivered a top-notch web experience and brand presence for caloi.in. Their strategic input on digital user flow, conversion rate optimization, and brand positioning made an immediate difference to our online footprint. Dependable, skilled, and highly proactive team.",
-  },
 ];
 
 const articles = [
@@ -508,7 +477,64 @@ export const Home = () => {
       </section>
 
       {/* Client Stories & Testimonials with Quotation marks */}
+      <section id="reviews" className="section-space bg-white">
+        <div className="site-shell">
+          <div className="text-center max-w-3xl mx-auto mb-16">
+            <p className="eyebrow text-blue-600 mb-3"><span className="eyebrow-line" />Our Client&apos;s Testimonials</p>
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+              Client Stories of Socialtechs
+            </h2>
+            <p className="mt-4 text-slate-600 text-base">
+              Dive into the success stories of Socialtechs&apos;s clients — where digital growth dreams become reality.
+            </p>
+          </div>
 
+          <div className="grid gap-8 md:grid-cols-2">
+            {clientReviews.slice(0, 4).map(({ id, name, role, text, metric }) => (
+              <figure key={id} className="relative rounded-3xl p-8 sm:p-10 bg-slate-50 border border-slate-200/90 shadow-sm flex flex-col justify-between">
+                {/* Background quote mark watermark */}
+                <div className="absolute top-6 left-6 text-7xl font-serif text-blue-100 select-none pointer-events-none leading-none -z-0">
+                  &ldquo;
+                </div>
+
+                <div className="relative z-10">
+                  <div className="flex items-center justify-between gap-4 mb-4">
+                    <div className="flex items-center gap-1" aria-label="5 out of 5 stars">
+                      {Array.from({ length: 5 }).map((_, i) => (
+                        <Star key={i} className="size-4 fill-amber-500 text-amber-500" />
+                      ))}
+                    </div>
+                    {metric ? (
+                      <span className="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                        {metric}
+                      </span>
+                    ) : (
+                      <LineChart className="size-5 text-blue-500" />
+                    )}
+                  </div>
+
+                  <blockquote className="text-sm leading-relaxed text-slate-700 pt-2 italic">
+                    &ldquo;{text}&rdquo;
+                  </blockquote>
+                </div>
+
+                <figcaption className="relative z-10 mt-6 pt-4 border-t border-slate-200">
+                  <div>
+                    <strong className="block text-sm font-bold text-slate-900">{name}</strong>
+                    <span className="text-xs text-slate-500 font-medium">{role}</span>
+                  </div>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+
+          <div className="mt-12 text-center">
+            <Link to="/reviews" className="button-primary">
+              Read All Verified Client Reviews <ArrowRight className="size-4" />
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* Latest News & Articles Section */}
       <section className="section-space bg-slate-50 border-t border-slate-200">
